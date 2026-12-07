@@ -1,0 +1,75 @@
+# Infrastructure de l'examen — toutes les images sont déjà construites et
+# préchargées sur cette VM (aucun accès Internet requis, rien à compiler).
+# Démarrage : docker compose up -d
+
+services:
+
+  osint-site:
+    image: superzdf/osint-site:exam
+    container_name: examen-osint
+    networks:
+      examen-osint-net:
+        ipv4_address: 172.28.0.10
+    restart: unless-stopped
+
+  web-vitrine:
+    image: superzdf/web-vitrine:exam
+    container_name: examen-web-vitrine
+    networks:
+      examen-lan:
+        ipv4_address: 172.30.0.10
+    restart: unless-stopped
+
+  service-maison:
+    image: superzdf/service-maison:exam
+    container_name: examen-service-maison
+    networks:
+      examen-lan:
+        ipv4_address: 172.30.0.11
+    restart: unless-stopped
+
+  redis-interne:
+    image: superzdf/redis-interne:exam
+    container_name: examen-redis
+    networks:
+      examen-lan:
+        ipv4_address: 172.30.0.12
+    restart: unless-stopped
+
+  snmp-interne:
+    image: superzdf/snmp-interne:exam
+    container_name: examen-snmp
+    cap_add:
+      - NET_ADMIN
+    networks:
+      examen-lan:
+        ipv4_address: 172.30.0.13
+    restart: unless-stopped
+
+  hote-discret:
+    image: superzdf/hote-discret:exam
+    container_name: examen-hote-discret
+    networks:
+      examen-lan:
+        ipv4_address: 172.30.0.14
+    restart: unless-stopped
+
+  novatrack:
+    image: superzdf/examen-novatech:exam
+    container_name: examen-novatrack
+    networks:
+      examen-lan:
+        ipv4_address: 172.30.0.20
+    restart: unless-stopped
+
+networks:
+  examen-osint-net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24
+  examen-lan:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
