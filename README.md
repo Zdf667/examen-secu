@@ -5,11 +5,11 @@
 Sur votre VM Kali d'examen (les images sont déjà préchargées, aucun accès
 Internet n'est nécessaire) :
 
-```bash
-git clone <url-de-ce-depot>
+```
+git clone https://github.com/Zdf667/examen-secu.git
 cd examen-secu-etudiant
 docker compose up -d
-docker compose ps        # vérifier que les 7 conteneurs sont "Up"
+docker compose ps        # vérifier que les 7 conteneurs sont up
 ```
 
 Pour tout arrêter en fin d'épreuve : `docker compose down`.
