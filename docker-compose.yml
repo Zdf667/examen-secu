@@ -55,11 +55,11 @@ services:
     restart: unless-stopped
 
   novatrack:
-    image: superzdf/examen-novatech:exam
+    image: superzdf/examen-novatrack:exam
     container_name: examen-novatrack
     networks:
-      examen-lan:
-        ipv4_address: 172.30.0.20
+        examen-lan:
+          ipv4_address: 172.30.0.20
     restart: unless-stopped
 
 networks:
