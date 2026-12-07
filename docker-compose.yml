@@ -5,7 +5,7 @@
 services:
 
   osint-site:
-    image: superzdf/osint-site:exam
+    image: superzdf/examen-osint-site:exam
     container_name: examen-osint
     networks:
       examen-osint-net:
@@ -13,7 +13,7 @@ services:
     restart: unless-stopped
 
   web-vitrine:
-    image: superzdf/web-vitrine:exam
+    image: superzdf/examen-web-vitrine:exam
     container_name: examen-web-vitrine
     networks:
       examen-lan:
@@ -21,7 +21,7 @@ services:
     restart: unless-stopped
 
   service-maison:
-    image: superzdf/service-maison:exam
+    image: superzdf/examen-service-maison:exam
     container_name: examen-service-maison
     networks:
       examen-lan:
@@ -29,7 +29,7 @@ services:
     restart: unless-stopped
 
   redis-interne:
-    image: superzdf/redis-interne:exam
+    image: superzdf/examen-redis-interne:exam
     container_name: examen-redis
     networks:
       examen-lan:
@@ -37,7 +37,7 @@ services:
     restart: unless-stopped
 
   snmp-interne:
-    image: superzdf/snmp-interne:exam
+    image: superzdf/examen-snmp-interne:exam
     container_name: examen-snmp
     cap_add:
       - NET_ADMIN
@@ -47,7 +47,7 @@ services:
     restart: unless-stopped
 
   hote-discret:
-    image: superzdf/hote-discret:exam
+    image: superzdf/examen-hote-discret:exam
     container_name: examen-hote-discret
     networks:
       examen-lan:
