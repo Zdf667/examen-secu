@@ -30,7 +30,6 @@ avant de continuer : il manque le chargement des images sur votre poste
 
 - `enonce/examen.md` — le sujet de l'examen.
 - `docker-compose.yml` — démarre les cibles.
-- `pare-feu/whitelist.txt` — rappel des sites autorisés pendant l'épreuve.
 - `webapp/wordlist-examen.txt` — liste de mots de passe à utiliser pour la
   partie brute force (partie D de l'énoncé).
 
