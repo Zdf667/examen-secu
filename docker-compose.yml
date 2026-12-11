@@ -1,6 +1,7 @@
-# Infrastructure de l'examen — toutes les images sont déjà construites et
-# préchargées sur cette VM (aucun accès Internet requis, rien à compiler).
-# Démarrage : docker compose up -d
+# Infrastructure de l'examen.
+# Au premier `docker compose up -d`, Docker télécharge les images depuis Docker Hub
+# (Internet nécessaire à ce moment-là). Une fois les 6 conteneurs "Up",
+# vous pouvez couper Internet : plus rien ne sera téléchargé.
 
 services:
 
@@ -20,17 +21,17 @@ services:
         ipv4_address: 172.30.0.10
     restart: unless-stopped
 
-  service-maison:
-    image: superzdf/examen-service-maison:exam
-    container_name: examen-service-maison
+  samba-interne:
+    image: superzdf/examen-samba-interne:exam
+    container_name: examen-samba
     networks:
       examen-lan:
         ipv4_address: 172.30.0.11
     restart: unless-stopped
 
-  redis-interne:
-    image: superzdf/examen-redis-interne:exam
-    container_name: examen-redis
+  mysql-interne:
+    image: superzdf/examen-mysql-interne:exam
+    container_name: examen-mysql
     networks:
       examen-lan:
         ipv4_address: 172.30.0.12
@@ -39,27 +40,17 @@ services:
   snmp-interne:
     image: superzdf/examen-snmp-interne:exam
     container_name: examen-snmp
-    cap_add:
-      - NET_ADMIN
     networks:
       examen-lan:
         ipv4_address: 172.30.0.13
-    restart: unless-stopped
-
-  hote-discret:
-    image: superzdf/examen-hote-discret:exam
-    container_name: examen-hote-discret
-    networks:
-      examen-lan:
-        ipv4_address: 172.30.0.14
     restart: unless-stopped
 
   novatrack:
     image: superzdf/examen-novatrack:exam
     container_name: examen-novatrack
     networks:
-        examen-lan:
-          ipv4_address: 172.30.0.20
+      examen-lan:
+        ipv4_address: 172.30.0.20
     restart: unless-stopped
 
 networks:
