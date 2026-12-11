@@ -30,19 +30,16 @@ Le site public de NovaTech est accessible à l'adresse `http://172.28.0.10/`.
 1. **Flag facile (/2)** : NovaTech publie-t-elle volontairement tout ce qui
    est accessible sur son site ? Un fichier standard vous dira ce qu'un moteur
    de recherche n'est pas censé indexer — et donc ce qu'il reste possible de
-   visiter à la main. Trouvez le flag et dites quelle différence il y a entre
-   « publié » et « juste pas censé être trouvé ».
+   visiter à la main.  
 
 2. **Flag moyen (/3)** : un document publié sur le site contient plus
    d'informations que ce qu'il affiche à l'écran. Avec l'outil adapté,
    retrouvez l'auteur du document et le flag caché dans ses métadonnées.
-   Qui est cette personne, et pourquoi son nom est-il utile à un fraudeur
-   alors qu'elle n'apparaît nulle part sur le site ?
-
-3. **Flag difficile (/2)** : une image du site n'est pas que ce qu'elle
+   
+4. **Flag difficile (/2)** : une image du site n'est pas que ce qu'elle
    montre. Un fichier contient un autre fichier. Identifiez le vrai type du
    fichier, extrayez ce qu'il cache, puis décodez ce que vous trouvez pour
-   obtenir le flag. Pourquoi l'extension d'un fichier ne prouve-t-elle rien ?
+   obtenir le flag.  
 
 **À rendre** : les 3 flags.  
 
@@ -58,7 +55,7 @@ Vous disposez des outils vus en cours : `nmap`, `smbclient`, `mysql`,
 
 2. **Serveur de fichiers (/1,5)** : un des hôtes propose un partage Windows
    (SMB). Listez ses partages, voyez si un mot de passe est demandé, puis
-   récupérez le fichier qui n'aurait pas dû s'y trouver. Que contient-il ?
+   récupérez le fichier qui n'aurait pas dû s'y trouver.  
 
 3. **Base de données (/1,5)** : servez-vous de ce que vous venez de trouver
    pour vous connecter à la base de données de l'entreprise. Explorez-la et
@@ -80,8 +77,7 @@ flotte de véhicules de NovaTech. Sa base de données est **SQLite**.
 1. **Connexion administrateur sans mot de passe valide.** Le formulaire de
    connexion (`/login`) construit sa requête SQL à partir de ce que vous
    tapez. Trouvez une valeur du champ *utilisateur* qui vous connecte en
-   administrateur sans connaître le mot de passe. Récupérez le flag affiché.
-   Expliquez pourquoi l'application a validé votre connexion.
+   administrateur sans connaître le mot de passe. Récupérez le flag affiché.  
 
 2. **Lire plus que prévu.** La recherche de véhicules (`/vehicules?q=...`)
    passe aussi votre texte dans une requête SQL. Déduisez le nombre de
@@ -91,9 +87,7 @@ flotte de véhicules de NovaTech. Sa base de données est **SQLite**.
    le flag. Vous pouvez vous aider de Burp Suite (Repeater).
 
 **À rendre** : la requête (ou l'URL/le champ de formulaire) qui a fonctionné
-pour chaque sous-partie et le flag.
-
----
+pour chaque sous-partie et le flag.  
 
 ## Partie D — Brute force ( /2)
 
